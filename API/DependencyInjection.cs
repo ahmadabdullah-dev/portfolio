@@ -91,6 +91,7 @@ public static class DependencyInjection
         services.AddScoped<IBlogsRepository, BlogsRepository>();
         services.AddScoped<ISkillsService, SkillsService>();
         services.AddScoped<ISkillsRepository, SkillsRepository>();
+        services.AddScoped<IUserService, UserService>();
 
         services.AddDataProtection();
 
