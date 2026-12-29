@@ -39,10 +39,16 @@ public static class DataSeeder
         var userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
         var adminConfig = scope.ServiceProvider.GetRequiredService<IOptions<AdminConfiguration>>().Value;
 
+        if (string.IsNullOrWhiteSpace(adminConfig.Email))
+            throw new InvalidOperationException("Seed:Admin:Email must be configured.");
+
         var user = await userManager.FindByEmailAsync(adminConfig.Email);
 
         if (user is null)
         {
+            if (string.IsNullOrWhiteSpace(adminConfig.Password))
+                throw new InvalidOperationException("Seed:Admin:Password must be configured.");
+
             user = new IdentityUser
             {
                 UserName = adminConfig.Email,
