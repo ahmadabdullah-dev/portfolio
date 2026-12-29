@@ -93,6 +93,7 @@ public static class DependencyInjection
         services.AddScoped<ISkillsRepository, SkillsRepository>();
         services.AddScoped<IUserService, UserService>();
 
+        services.AddHttpContextAccessor();
         services.AddDataProtection();
 
         return services;
