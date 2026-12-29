@@ -11,9 +11,9 @@ public class SkillsController : BaseApiController
         _skillsService = skillsService;
     }
     [HttpGet("all")]
-    public async Task<IActionResult> GetSkills()
+    public async Task<IActionResult> GetSkills(CancellationToken ct)
     {
-        var result = await _skillsService.GetAllSkillsAsync(CancellationToken.None);
+        var result = await _skillsService.GetAllSkillsAsync(ct);
         return HandleResult(result);
     }
     [Authorize]

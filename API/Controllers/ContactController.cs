@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers;
 
@@ -9,6 +10,7 @@ public class ContactController : BaseApiController
     {
         _contactService = contactService;
     }
+    [Authorize]
     [HttpGet("get-contacts")]
     public async Task<ActionResult<Result<PagedList<ContactDTO>>>> GetContacts([FromQuery] PaginationParams p, CancellationToken ct)
     {

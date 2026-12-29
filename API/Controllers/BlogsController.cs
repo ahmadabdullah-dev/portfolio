@@ -10,7 +10,7 @@ public class BlogsController : BaseApiController
     {
         _blogsService = blogsService;
     }
-    //[Authorize]
+    [Authorize]
     [HttpPost("add")]
     public async Task<IActionResult> AddBlog([FromForm] AddBlogDto dto, CancellationToken ct)
     {
@@ -29,14 +29,14 @@ public class BlogsController : BaseApiController
         var result = await _blogsService.GetAllBlogsAsync(p, ct);
         return HandleResult(result);
     }
-    //[Authorize]
+    [Authorize]
     [HttpDelete("delete/{id}")]
     public async Task<IActionResult> DeleteBlog(string id, CancellationToken ct)
     {
         var result = await _blogsService.DeleteBlogAsync(id, ct);
         return HandleResult(result);
     }
-    //[Authorize]
+    [Authorize]
     [HttpPut("update")]
     public async Task<IActionResult> UpdateBlog([FromForm] UpdateBlogDto dto, CancellationToken ct)
     {
