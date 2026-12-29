@@ -17,6 +17,9 @@ public class PagedList<T>
         CancellationToken ct = default
         )
     {
+        page = Math.Max(1, page);
+        pageSize = Math.Max(1, pageSize);
+
         var totalCount = await query.CountAsync(ct);
         var items =
             await query.Skip((page - 1) * pageSize)
