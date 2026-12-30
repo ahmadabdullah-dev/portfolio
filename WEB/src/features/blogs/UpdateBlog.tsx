@@ -104,9 +104,14 @@ export default function UpdateBlog() {
         component="form"
         noValidate
         onSubmit={handleSubmit(onSubmit)}
-        sx={{ p: 4, border: 1, borderColor: "divider" }}
+        sx={{ p: { xs: 3, sm: 4 }, border: 1, borderColor: "divider" }}
       >
-        <Stack spacing={3}>
+        <Stack
+          component="fieldset"
+          disabled={update.isPending}
+          spacing={3}
+          sx={{ border: 0, p: 0, m: 0, minWidth: 0 }}
+        >
           {update.isError && (
             <Alert severity="error" onClose={() => update.reset()}>
               {update.error.message}

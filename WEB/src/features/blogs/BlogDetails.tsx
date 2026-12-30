@@ -41,7 +41,7 @@ export default function BlogDetails() {
       <Container maxWidth="md" sx={{ py: "64px" }}>
         <Alert severity={error ? "error" : "info"} variant="outlined">
           {error
-            ? "Couldn't load this blog. Refresh the page or try again later."
+            ? error.message || "Couldn't load this blog. Refresh the page or try again later."
             : "This blog doesn't exist or was removed."}
         </Alert>
       </Container>
@@ -110,7 +110,7 @@ export default function BlogDetails() {
             Update blog
           </Button>
 
-          <DeleteBlog id={blog.id} />
+          <DeleteBlog id={blog.id} title={blog.title} />
         </Box>
       )}
       <Box component="header" sx={{ mb: "32px", ...headerSx }}>

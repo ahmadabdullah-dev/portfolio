@@ -15,6 +15,8 @@ import {
   Typography,
 } from "@mui/material";
 import { useGetAllBlogs } from "../../lib/hooks/useBlogs";
+import { formatDate } from "../../lib/common";
+import SectionHeader from "../../app/shared/SectionHeader";
 
 const PAGE_SIZE = 3;
 
@@ -25,122 +27,138 @@ export default function AllBlogsBanner() {
     pageSize: PAGE_SIZE,
   });
 
-  if (isPending) {
-    return (
-      <Grid container spacing={3} sx={{ py: 4 }}>
-        {Array.from({ length: PAGE_SIZE }).map((_, i) => (
-          <Grid key={i} size={{ xs: 12, sm: 6, lg: 4 }}>
-            <Skeleton
-              variant="rectangular"
-              height={300}
-              sx={{ bgcolor: "divider" }}
-            />
-          </Grid>
-        ))}
-      </Grid>
-    );
-  }
-  if (isError) return <Alert severity="error">{error.message}</Alert>;
-  if (!data?.items.length)
-    return <Alert severity="info">No blogs found.</Alert>;
-
   return (
-    <Box sx={{ py: 4 }}>
-      <Typography variant="h2" component="h1" sx={{ mb: 4 }}>
-        Blogs
-      </Typography>
+    <Box component="section" sx={{ py: 5 }}>
+      <SectionHeader>Blogs</SectionHeader>
 
-      <Grid container spacing={3}>
-        {data.items.map((blog) => (
-          <Grid key={blog.id} size={{ xs: 12, sm: 6, lg: 4 }}>
-            <Card
-              sx={{
-                height: "100%",
-                transition: "border-color 200ms ease, transform 200ms ease",
-                "&:hover": {
-                  borderColor: "secondary.main",
-                  transform: "translateY(-2px)",
-                },
-              }}
-            >
-              <CardActionArea
-                component={Link}
-                to={`/blog/${blog.slug}`}
-                sx={{
-                  height: "100%",
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "stretch",
-                  justifyContent: "flex-start",
-                  "&.Mui-focusVisible": {
-                    outline: "2px solid",
-                    outlineColor: "secondary.main",
-                    outlineOffset: -2,
-                  },
-                }}
-              >
-                {blog.imageUrl && (
-                  <CardMedia
-                    component="img"
-                    image={blog.imageUrl}
-                    alt={blog.title}
-                    loading="lazy"
-                    sx={{ aspectRatio: "16 / 9", filter: "grayscale(0.4)" }}
-                  />
-                )}
-                <CardContent sx={{ flexGrow: 1 }}>
-                  <Typography
-                    variant="caption"
-                    color="text.secondary"
+      {isPending && (
+        <Grid container spacing={3}>
+          {Array.from({ length: PAGE_SIZE }).map((_, i) => (
+            <Grid key={i} size={{ xs: 12, sm: 6, lg: 4 }}>
+              <Skeleton
+                variant="rectangular"
+                height={300}
+                sx={{ bgcolor: "divider" }}
+              />
+            </Grid>
+          ))}
+        </Grid>
+      )}
+
+      {!isPending && isError && (
+        <Alert severity="error" variant="outlined">
+          {error.message}
+        </Alert>
+      )}
+
+      {!isPending && !isError && !data?.items.length && (
+        <Alert severity="info" variant="outlined">
+          No blogs found.
+        </Alert>
+      )}
+
+      {!isPending && !isError && !!data?.items.length && (
+        <>
+          <Grid container spacing={3}>
+            {data.items.map((blog) => {
+              const date = formatDate(blog.createdAt);
+              return (
+                <Grid key={blog.id} size={{ xs: 12, sm: 6, lg: 4 }}>
+                  <Card
                     sx={{
-                      textTransform: "uppercase",
-                      letterSpacing: "0.08em",
+                      height: "100%",
+                      transition:
+                        "border-color 200ms ease, transform 200ms ease",
+                      "&:hover": {
+                        borderColor: "secondary.main",
+                        transform: "translateY(-2px)",
+                      },
                     }}
                   >
-                    {new Date(blog.createdAt).toLocaleDateString()}
-                  </Typography>
-                  <Typography
-                    variant="h6"
-                    component="h3"
-                    sx={{ mt: 0.5, fontWeight: 600 }}
-                  >
-                    {blog.title}
-                  </Typography>
-                  <Stack
-                    direction="row"
-                    sx={{ flexWrap: "wrap", gap: 0.5, mt: 1.5 }}
-                  >
-                    {blog.tags?.map((tag) => (
-                      <Chip
-                        key={tag}
-                        label={tag}
-                        size="small"
-                        variant="outlined"
-                        sx={{
-                          color: "text.secondary",
-                          borderColor: "divider",
-                        }}
-                      />
-                    ))}
-                  </Stack>
-                </CardContent>
-              </CardActionArea>
-            </Card>
+                    <CardActionArea
+                      component={Link}
+                      to={`/blog/${encodeURIComponent(blog.slug)}`}
+                      sx={{
+                        height: "100%",
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "stretch",
+                        justifyContent: "flex-start",
+                        "&.Mui-focusVisible": {
+                          outline: "2px solid",
+                          outlineColor: "secondary.main",
+                          outlineOffset: -2,
+                        },
+                      }}
+                    >
+                      {blog.imageUrl && (
+                        <CardMedia
+                          component="img"
+                          image={blog.imageUrl}
+                          alt={blog.title}
+                          loading="lazy"
+                          sx={{ aspectRatio: "16 / 9", filter: "grayscale(0.4)" }}
+                        />
+                      )}
+                      <CardContent sx={{ flexGrow: 1 }}>
+                        {date && (
+                          <Typography
+                            variant="caption"
+                            color="text.secondary"
+                            sx={{
+                              textTransform: "uppercase",
+                              letterSpacing: "0.08em",
+                            }}
+                          >
+                            {date}
+                          </Typography>
+                        )}
+                        <Typography
+                          variant="h6"
+                          component="h3"
+                          sx={{ mt: 0.5, fontWeight: 600 }}
+                        >
+                          {blog.title}
+                        </Typography>
+                        {!!blog.tags?.length && (
+                          <Stack
+                            direction="row"
+                            sx={{ flexWrap: "wrap", gap: 0.5, mt: 1.5 }}
+                          >
+                            {blog.tags.map((tag) => (
+                              <Chip
+                                key={tag}
+                                label={tag}
+                                size="small"
+                                variant="outlined"
+                                sx={{
+                                  color: "text.secondary",
+                                  borderColor: "divider",
+                                }}
+                              />
+                            ))}
+                          </Stack>
+                        )}
+                      </CardContent>
+                    </CardActionArea>
+                  </Card>
+                </Grid>
+              );
+            })}
           </Grid>
-        ))}
-      </Grid>
 
-      {data.totalPages > 1 && (
-        <Box sx={{ display: "flex", justifyContent: "center", mt: 6 }}>
-          <Pagination
-            count={data.totalPages}
-            page={data.currentPage}
-            onChange={(_, p) => setPage(p)}
-            color="secondary"
-            shape="rounded"
-            sx={{ "& .MuiPaginationItem-root": { borderRadius: 0 } }}
-          />
-        </Box>
+          {data.totalPages > 1 && (
+            <Box sx={{ display: "flex", justifyContent: "center", mt: 6 }}>
+              <Pagination
+                count={data.totalPages}
+                page={data.currentPage}
+                onChange={(_, p) => setPage(p)}
+                color="secondary"
+                shape="rounded"
+              />
+            </Box>
+          )}
+        </>
       )}
     </Box>
   );
