@@ -17,20 +17,31 @@ export default function CreateContact() {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
-    } = useForm<CreateContactDTO>({
+  } = useForm<CreateContactDTO>({
     defaultValues: { fullName: "", email: "", message: "" },
-    });
+  });
 
-    const onSubmit = (values: CreateContactDTO) => {
-    contact.mutate(values);
-    };
-    
+  const onSubmit = (values: CreateContactDTO) => {
+    contact.mutate(
+      {
+        fullName: values.fullName.trim(),
+        email: values.email.trim(),
+        message: values.message.trim(),
+      },
+      { onSuccess: () => reset() },
+    );
+  };
+
   return (
     <Container maxWidth="sm" sx={{ py: { xs: 4, md: 8 } }}>
-      <Paper variant="outlined" sx={{ p: { xs: 3, sm: 5 }, borderRadius: 3 }}>
+      <Paper
+        variant="outlined"
+        sx={{ p: { xs: 3, sm: 5 }, borderColor: "divider" }}
+      >
         <Box sx={{ mb: 4 }}>
-          <Typography variant="h4" sx={{ fontWeight: 700 }}>
+          <Typography variant="h3" component="h1">
             Get in touch
           </Typography>
           <Typography color="text.secondary" sx={{ mt: 1 }}>
@@ -43,7 +54,12 @@ export default function CreateContact() {
             <TextField
               label="Full name"
               autoComplete="name"
-              {...register("fullName", { required: "Full name is required" })}
+              disabled={contact.isPending}
+              {...register("fullName", {
+                validate: (v) =>
+                  v.trim().length > 0 || "Full name is required",
+                maxLength: { value: 36, message: "Max 36 characters" },
+              })}
               error={!!errors.fullName}
               helperText={errors.fullName?.message}
             />
@@ -52,6 +68,7 @@ export default function CreateContact() {
               label="Email"
               type="email"
               autoComplete="email"
+              disabled={contact.isPending}
               {...register("email", {
                 required: "Email is required",
                 pattern: {
@@ -67,9 +84,10 @@ export default function CreateContact() {
               label="Message"
               multiline
               minRows={5}
+              disabled={contact.isPending}
               {...register("message", {
-                required: "Message is required",
-                maxLength: { value: 2000, message: "Max 2000 characters" },
+                validate: (v) => v.trim().length > 0 || "Message is required",
+                maxLength: { value: 2048, message: "Max 2048 characters" },
               })}
               error={!!errors.message}
               helperText={errors.message?.message}
@@ -86,12 +104,20 @@ export default function CreateContact() {
             </Button>
 
             {contact.isError && (
-              <Alert severity="error" variant="outlined">
+              <Alert
+                severity="error"
+                variant="outlined"
+                onClose={() => contact.reset()}
+              >
                 {contact.error.message}
               </Alert>
             )}
             {contact.isSuccess && (
-              <Alert severity="success" variant="outlined">
+              <Alert
+                severity="success"
+                variant="outlined"
+                onClose={() => contact.reset()}
+              >
                 {contact.data}
               </Alert>
             )}
