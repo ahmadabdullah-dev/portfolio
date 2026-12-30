@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Options;
+﻿using System.Net;
+using Microsoft.Extensions.Options;
 
 namespace API.Services;
 
@@ -26,19 +27,14 @@ public class ContactService : IContactService
         _logger.LogInformation("Fetching contact messages. Page {Page}, PageSize {PageSize}",p.Page, p.PageSize);
 
         var contacts = await _contactRepository.GetAllAsync(p, ct);
-
-        if (contacts is null || contacts.Items.Count == 0)
-        {
-            _logger.LogWarning("No contact messages found. Page {Page}, PageSize {PageSize}", p.Page, p.PageSize);
-            return Result<PagedList<ContactDTO>>.Failure("No messages found", 404);
-        }
+        var items = contacts?.Items ?? [];
 
         var dtos = new PagedList<ContactDTO>
         {
-            Items = contacts.Items.Select(x => new ContactDTO(x.FullName, x.Email, x.Message, x.CreatedAt)).ToList(),
-            CurrentPage = contacts.CurrentPage,
-            TotalPages = contacts.TotalPages,
-            TotalCount = contacts.TotalCount
+            Items = items.Select(x => new ContactDTO(x.FullName, x.Email, x.Message, x.CreatedAt)).ToList(),
+            CurrentPage = contacts?.CurrentPage ?? p.Page,
+            TotalPages = contacts?.TotalPages ?? 0,
+            TotalCount = contacts?.TotalCount ?? 0
         };
 
         _logger.LogInformation("Fetched {ItemCount} contact messages (page {CurrentPage} of {TotalPages}, total {TotalCount})", 
@@ -78,8 +74,14 @@ public class ContactService : IContactService
 
         try
         {
-            await _emailService.SendEmailAsync(_receiverConfiguration.Email,"New Message",
-                $"From: {dto.FullName}\nEmail: {dto.Email}\nMessage: {dto.Message}");
+            var safeFullName = WebUtility.HtmlEncode(dto.FullName);
+            var safeEmail = WebUtility.HtmlEncode(dto.Email);
+            var safeMessage = WebUtility.HtmlEncode(dto.Message).Replace("\r\n", "<br/>").Replace("\n", "<br/>");
+
+            await _emailService.SendEmailAsync(
+                _receiverConfiguration.Email,
+                "New Message",
+                $"<p><strong>From:</strong> {safeFullName}<br/><strong>Email:</strong> {safeEmail}</p><p><strong>Message:</strong><br/>{safeMessage}</p>");
 
             _logger.LogInformation("Notification email sent for contact message {ContactId}", contact.Id);
         }
