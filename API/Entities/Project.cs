@@ -15,6 +15,7 @@ public class Project : BaseEntity
 
     public string? Description { get; set; }            // detail page
     public string? ImageUrl { get; set; }
+    public string? ImagePublicId { get; set; }
     public string? RepositoryUrl { get; set; }
     public string? LiveUrl { get; set; }
 
