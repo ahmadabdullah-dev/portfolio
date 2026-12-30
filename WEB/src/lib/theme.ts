@@ -44,6 +44,14 @@ export const theme = () =>
       borderRadius: 0,
     },
     components: {
+      MuiCssBaseline: {
+        styleOverrides: {
+          "a:focus-visible, button:focus-visible": {
+            outline: `2px solid ${HARVEST_GOLD}`,
+            outlineOffset: 2,
+          },
+        },
+      },
       MuiButton: {
         defaultProps: { disableElevation: true },
         styleOverrides: {
@@ -63,6 +71,11 @@ export const theme = () =>
       MuiChip: {
         styleOverrides: {
           root: { borderRadius: 999 },
+        },
+      },
+      MuiPaginationItem: {
+        styleOverrides: {
+          root: { borderRadius: 0 },
         },
       },
       MuiTextField: {
