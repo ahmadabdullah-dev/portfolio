@@ -14,9 +14,14 @@ import type { LoginDTO } from "../../lib/types/auth";
 type LoginFormProps = {
   email: string;
   isPersistence: boolean;
+  onBack?: () => void;
 };
 
-export default function LoginForm({ email, isPersistence }: LoginFormProps) {
+export default function LoginForm({
+  email,
+  isPersistence,
+  onBack,
+}: LoginFormProps) {
   const login = useLogin();
 
   const {
@@ -28,21 +33,24 @@ export default function LoginForm({ email, isPersistence }: LoginFormProps) {
   });
 
   const onSubmit = (creds: LoginDTO) => {
-    login.mutate(creds);
+    login.mutate({ ...creds, code: creds.code.trim() });
   };
 
   return (
-    <Box component="form" onSubmit={handleSubmit(onSubmit)} sx={{ mt: 2 }}>
-      <Stack spacing={2}>
+    <Box component="form" noValidate onSubmit={handleSubmit(onSubmit)}>
+      <Stack spacing={2.5}>
         <Typography variant="body2" color="text.secondary">
           Enter the verification code sent to {email}
         </Typography>
 
         <TextField
           label="Verification code"
+          autoComplete="one-time-code"
           fullWidth
+          disabled={login.isPending}
           {...register("code", {
-            required: "Verification code is required",
+            validate: (v) =>
+              v.trim().length > 0 || "Verification code is required",
           })}
           error={!!errors.code}
           helperText={errors.code?.message}
@@ -51,17 +59,37 @@ export default function LoginForm({ email, isPersistence }: LoginFormProps) {
         <Button
           type="submit"
           variant="contained"
+          size="large"
           fullWidth
           disabled={login.isPending}
+          startIcon={
+            login.isPending && <CircularProgress size={18} color="inherit" />
+          }
         >
-          {login.isPending ? (
-            <CircularProgress size={24} color="inherit" />
-          ) : (
-            "Verify"
-          )}
+          {login.isPending ? "Verifying" : "Verify"}
         </Button>
 
-        {login.error && <Alert severity="error">{login.error.message}</Alert>}
+        {onBack && (
+          <Button
+            color="inherit"
+            variant="outlined"
+            fullWidth
+            disabled={login.isPending}
+            onClick={onBack}
+          >
+            Change email or resend code
+          </Button>
+        )}
+
+        {login.error && (
+          <Alert
+            severity="error"
+            variant="outlined"
+            onClose={() => login.reset()}
+          >
+            {login.error.message}
+          </Alert>
+        )}
       </Stack>
     </Box>
   );

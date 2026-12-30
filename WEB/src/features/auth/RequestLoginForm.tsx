@@ -51,22 +51,43 @@ export default function RequestLoginForm() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
+          py: 4,
         }}
       >
-        <Paper sx={{ p: 4, width: "100%" }}>
-          <Typography variant="h3" sx={{ m: 2, textAlign: "center" }}>
+        <Paper
+          sx={{
+            p: { xs: 3, sm: 4 },
+            width: "100%",
+            border: 1,
+            borderColor: "divider",
+          }}
+        >
+          <Typography
+            variant="h3"
+            component="h1"
+            sx={{ mb: 3, textAlign: "center" }}
+          >
             Login
           </Typography>
 
           {verifyEmail ? (
-            <LoginForm email={verifyEmail} isPersistence={isPersistence} />
+            <LoginForm
+              email={verifyEmail}
+              isPersistence={isPersistence}
+              onBack={() => {
+                setVerifyEmail(null);
+                requestLogin.reset();
+              }}
+            />
           ) : (
-            <Box component="form" onSubmit={handleSubmit(onSubmit)}>
-              <Stack spacing={2}>
+            <Box component="form" noValidate onSubmit={handleSubmit(onSubmit)}>
+              <Stack spacing={2.5}>
                 <TextField
                   label="Email"
                   type="email"
+                  autoComplete="email"
                   fullWidth
+                  disabled={requestLogin.isPending}
                   {...register("email", { required: "Email is required" })}
                   error={!!errors.email}
                   helperText={errors.email?.message}
@@ -74,11 +95,13 @@ export default function RequestLoginForm() {
                 <TextField
                   label="Password"
                   type={showPassword ? "text" : "password"}
+                  autoComplete="current-password"
+                  disabled={requestLogin.isPending}
                   {...register("password", {
                     required: "Password is required",
                     minLength: {
-                      value: 6,
-                      message: "Password must be at least 6 characters",
+                      value: 8,
+                      message: "Password must be at least 8 characters",
                     },
                   })}
                   error={!!errors.password}
@@ -94,6 +117,7 @@ export default function RequestLoginForm() {
                             }
                             onClick={() => setShowPassword((v) => !v)}
                             edge="end"
+                            disabled={requestLogin.isPending}
                           >
                             {showPassword ? <VisibilityOff /> : <Visibility />}
                           </IconButton>
@@ -106,6 +130,8 @@ export default function RequestLoginForm() {
                   control={
                     <Checkbox
                       checked={isPersistence}
+                      color="secondary"
+                      disabled={requestLogin.isPending}
                       onChange={(e) => setIsPersistence(e.target.checked)}
                     />
                   }
@@ -115,18 +141,26 @@ export default function RequestLoginForm() {
                 <Button
                   type="submit"
                   variant="contained"
+                  size="large"
                   fullWidth
                   disabled={requestLogin.isPending}
+                  startIcon={
+                    requestLogin.isPending && (
+                      <CircularProgress size={18} color="inherit" />
+                    )
+                  }
                 >
-                  {requestLogin.isPending ? (
-                    <CircularProgress size={24} color="inherit" />
-                  ) : (
-                    "Send login code"
-                  )}
+                  {requestLogin.isPending ? "Sending code" : "Send login code"}
                 </Button>
 
                 {requestLogin.error && (
-                  <Alert severity="error">{requestLogin.error.message}</Alert>
+                  <Alert
+                    severity="error"
+                    variant="outlined"
+                    onClose={() => requestLogin.reset()}
+                  >
+                    {requestLogin.error.message}
+                  </Alert>
                 )}
               </Stack>
             </Box>
