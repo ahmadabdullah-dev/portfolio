@@ -1,5 +1,6 @@
 import { Navigate, Outlet, useLocation } from "react-router";
 import { useCurrentUser } from "../../lib/hooks/useUser";
+import LoadingState from "../shared/LoadingState";
 
 const ALLOWED_ROLES = ["Admin"];
 
@@ -8,7 +9,7 @@ export default function RequireAdminRole() {
   const location = useLocation();
 
   if (currentUser.isLoading) {
-    return <div>Loading...</div>;
+    return <LoadingState label="Checking permissions..." />;
   }
 
   const role = currentUser.data?.role;
