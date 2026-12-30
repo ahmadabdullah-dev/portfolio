@@ -10,6 +10,9 @@ import RequireAdminRole from "./RequireAdminRole";
 import RequireAuth from "./RequireAuth";
 import AllBlogs from "../../features/blogs/AllBlogs";
 import BlogDetails from "../../features/blogs/BlogDetails";
+import AllProjects from "../../features/projects/AllProjects";
+import ProjectDetails from "../../features/projects/ProjectDetails";
+import UpdateProject from "../../features/projects/UpdateProject";
 
 
 export const routes = createBrowserRouter([
@@ -21,6 +24,8 @@ export const routes = createBrowserRouter([
       { index: true, element: <LandingPage /> },
       { path: "blogs", element: <AllBlogs /> },
       { path: "blog/:slug", element: <BlogDetails /> },
+      { path: "projects", element: <AllProjects /> },
+      { path: "project/:slug", element: <ProjectDetails /> },
       { path: "login", element: <RequestLoginForm /> },
       { path: "contact", element: <CreateContact /> },
       {
@@ -28,7 +33,10 @@ export const routes = createBrowserRouter([
         children: [
           {
             element: <RequireAdminRole />,
-            children: [{ path: "admin", element: <AdminDashboard /> }],
+            children: [
+              { path: "admin", element: <AdminDashboard /> },
+              { path: "project/update/:slug", element: <UpdateProject /> },
+            ],
           },
         ],
       },

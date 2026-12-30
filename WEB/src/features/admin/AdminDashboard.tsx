@@ -3,6 +3,7 @@ import Contacts from "../contact/Contacts";
 import IsDbConnected from "../system/IsDbConnected";
 import LogoutButton from "../auth/LogoutButton";
 import AddBlogForm from "../blogs/AddBlogForm";
+import AddProjectForm from "../projects/AddProjectForm";
 import AddSkill from "../skills/AddSkills";
 import DeleteSkill from "../skills/DeleteSkill";
 
@@ -26,6 +27,7 @@ export default function AdminDashboard() {
           <LogoutButton />
         </Stack>
         <AddBlogForm />
+        <AddProjectForm />
         <AddSkill/>
         <DeleteSkill/>
       </Container>
