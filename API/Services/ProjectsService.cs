@@ -1,5 +1,3 @@
-using API.Infrastructure.Repsoitories.Interfaces;
-
 namespace API.Services;
 
 public class ProjectsService : IProjectsService

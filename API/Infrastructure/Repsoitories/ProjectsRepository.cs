@@ -1,7 +1,6 @@
-using API.Infrastructure.Repsoitories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
-namespace API.Infrastructure.Repsoitories;
+namespace API.Infrastructure.Repositories;
 
 public class ProjectsRepository(ApplicationDbContext context) : IProjectsRepository
 {

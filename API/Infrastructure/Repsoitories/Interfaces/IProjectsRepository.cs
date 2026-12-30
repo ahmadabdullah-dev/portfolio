@@ -1,4 +1,4 @@
-namespace API.Infrastructure.Repsoitories.Interfaces;
+namespace API.Infrastructure.Repositories.Interfaces;
 
 public interface IProjectsRepository
 {
