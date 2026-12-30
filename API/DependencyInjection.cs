@@ -1,4 +1,6 @@
-﻿using CloudinaryDotNet;
+﻿using API.Infrastructure.Repsoitories;
+using API.Infrastructure.Repsoitories.Interfaces;
+using CloudinaryDotNet;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;

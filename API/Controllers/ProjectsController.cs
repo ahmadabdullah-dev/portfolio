@@ -14,7 +14,7 @@ public class ProjectsController : BaseApiController
 
     //[Authorize]
     [HttpPost("add")]
-    public async Task<IActionResult> AddProject(AddProjectDto dto, CancellationToken ct)
+    public async Task<IActionResult> AddProject([FromForm] AddProjectDto dto, CancellationToken ct)
     {
         var result = await _projectsService.AddProjectAsync(dto, ct);
         return HandleResult(result);
@@ -46,7 +46,7 @@ public class ProjectsController : BaseApiController
 
     //[Authorize]
     [HttpPut("update")]
-    public async Task<IActionResult> UpdateProject(UpdateProjectDto dto, CancellationToken ct)
+    public async Task<IActionResult> UpdateProject([FromForm] UpdateProjectDto dto, CancellationToken ct)
     {
         var result = await _projectsService.UpdateProjectAsync(dto, ct);
         return HandleResult(result);

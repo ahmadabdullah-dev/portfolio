@@ -31,7 +31,7 @@ public class AddProjectDto
     public string Summary { get; set; } = string.Empty;
 
     public string? Description { get; set; }
-    public string? ImageUrl { get; set; }
+    public IFormFile? Image { get; set; }
     public string? RepositoryUrl { get; set; }
     public string? LiveUrl { get; set; }
     public List<string> Technologies { get; set; } = [];
@@ -54,7 +54,7 @@ public class UpdateProjectDto
     public string? Summary { get; set; }
 
     public string? Description { get; set; }
-    public string? ImageUrl { get; set; }
+    public IFormFile? Image { get; set; }
     public string? RepositoryUrl { get; set; }
     public string? LiveUrl { get; set; }
     public List<string>? Technologies { get; set; }
