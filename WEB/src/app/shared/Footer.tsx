@@ -24,9 +24,13 @@ export default function Footer() {
       <IconButton
         component={Link}
         to="/admin"
-        aria-label="Admin"
+        aria-label="Admin dashboard"
         size="small"
-        sx={{ color: "text.secondary", "&:hover": { color: "secondary.main" } }}
+        sx={{
+          color: "text.secondary",
+          borderRadius: 0,
+          "&:hover": { color: "secondary.main" },
+        }}
       >
         <AdminPanelSettingsOutlinedIcon fontSize="small" />
       </IconButton>

@@ -1,8 +1,9 @@
 import { AppBar, Toolbar, Box, Stack, Link as MuiLink } from "@mui/material";
-import { Link as RouterLink } from "react-router";
+import { NavLink } from "react-router";
 import TemporaryDrawer from "./TemporaryDrawer";
 import { useEffect, useState } from "react";
 import AppLogoWithName from "./AppLogoWithName";
+
 const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
@@ -26,7 +27,7 @@ export default function Header() {
       elevation={0}
       sx={(theme) => ({
         backgroundColor: scrolled
-          ? `${theme.palette.background.paper}`
+          ? theme.palette.background.paper
           : "transparent",
         backdropFilter: scrolled ? "blur(8px)" : "none",
         borderBottom: `1px solid ${scrolled ? theme.palette.divider : "transparent"}`,
@@ -43,22 +44,11 @@ export default function Header() {
           alignItems: "center",
         }}
       >
-        <Stack
-          component={RouterLink}
-          to="/"
-          direction="row"
-          spacing={0.75}
-          sx={{
-            textDecoration: "none",
-            userSelect: "none",
-            alignItems: "center",
-          }}
-        >
-          <AppLogoWithName />
-        </Stack>
+        <AppLogoWithName />
 
-        {/* Desktop nav */}
         <Stack
+          component="nav"
+          aria-label="Primary navigation"
           direction="row"
           spacing={4}
           sx={{ display: { xs: "none", md: "flex" } }}
@@ -66,8 +56,9 @@ export default function Header() {
           {NAV_LINKS.map((link) => (
             <MuiLink
               key={link.label}
-              component={RouterLink}
+              component={NavLink}
               to={link.href}
+              end={link.href === "/"}
               underline="none"
               sx={{
                 color: "text.primary",
@@ -77,8 +68,10 @@ export default function Header() {
                 textTransform: "uppercase",
                 position: "relative",
                 pb: 0.5,
-                "&:hover": { color: "text.primary" },
-                "&:hover::after": { width: "100%" },
+                transition: "color 150ms ease",
+                "&:hover": { color: "secondary.main" },
+                "&:hover::after, &.active::after": { width: "100%" },
+                "&.active": { color: "secondary.main" },
                 "&::after": {
                   content: '""',
                   position: "absolute",
@@ -86,7 +79,7 @@ export default function Header() {
                   bottom: 0,
                   width: 0,
                   height: "1px",
-                  backgroundColor: (theme) => theme.palette.secondary.main,
+                  backgroundColor: "secondary.main",
                   transition: "width 150ms ease",
                 },
               }}
