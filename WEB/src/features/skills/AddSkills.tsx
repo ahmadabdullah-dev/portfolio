@@ -19,27 +19,36 @@ export default function AddSkill() {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
-  } = useForm<SkillDto>();
+  } = useForm<SkillDto>({
+    defaultValues: { category: "", name: "" },
+  });
 
   const onSubmit = (creds: SkillDto) => {
-    addSkillAsync.mutate(creds);
+    addSkillAsync.mutate(
+      { category: creds.category.trim(), name: creds.name.trim() },
+      { onSuccess: () => reset() },
+    );
   };
 
   return (
     <Container maxWidth="sm">
       <Box sx={{ py: 6 }}>
-        <Paper sx={{ p: 4 }}>
-          <Typography variant="h4" sx={{ mb: 3 }}>
+        <Paper sx={{ p: 4, border: 1, borderColor: "divider" }}>
+          <Typography variant="h3" component="h2" sx={{ mb: 3 }}>
             Create Skill
           </Typography>
 
-          <Box component="form" onSubmit={handleSubmit(onSubmit)}>
-            <Stack spacing={2}>
+          <Box component="form" noValidate onSubmit={handleSubmit(onSubmit)}>
+            <Stack spacing={2.5}>
               <TextField
                 label="Category"
                 fullWidth
-                {...register("category", { required: "Category is required" })}
+                {...register("category", {
+                  validate: (v) =>
+                    v.trim().length > 0 || "Category is required",
+                })}
                 error={!!errors.category}
                 helperText={errors.category?.message}
                 disabled={addSkillAsync.isPending}
@@ -47,7 +56,9 @@ export default function AddSkill() {
               <TextField
                 label="Name"
                 fullWidth
-                {...register("name", { required: "Name is required" })}
+                {...register("name", {
+                  validate: (v) => v.trim().length > 0 || "Name is required",
+                })}
                 error={!!errors.name}
                 helperText={errors.name?.message}
                 disabled={addSkillAsync.isPending}
@@ -55,20 +66,34 @@ export default function AddSkill() {
               <Button
                 type="submit"
                 variant="contained"
+                size="large"
                 fullWidth
                 disabled={addSkillAsync.isPending}
+                startIcon={
+                  addSkillAsync.isPending && (
+                    <CircularProgress size={18} color="inherit" />
+                  )
+                }
               >
-                {addSkillAsync.isPending ? (
-                  <CircularProgress size={24} color="inherit" />
-                ) : (
-                  "Add"
-                )}
+                {addSkillAsync.isPending ? "Adding" : "Add skill"}
               </Button>
               {addSkillAsync.error && (
-                <Alert severity="error">{addSkillAsync.error.message}</Alert>
+                <Alert
+                  severity="error"
+                  variant="outlined"
+                  onClose={() => addSkillAsync.reset()}
+                >
+                  {addSkillAsync.error.message}
+                </Alert>
               )}
               {addSkillAsync.isSuccess && (
-                <Alert severity="success">{addSkillAsync.data}</Alert>
+                <Alert
+                  severity="success"
+                  variant="outlined"
+                  onClose={() => addSkillAsync.reset()}
+                >
+                  {addSkillAsync.data}
+                </Alert>
               )}
             </Stack>
           </Box>
