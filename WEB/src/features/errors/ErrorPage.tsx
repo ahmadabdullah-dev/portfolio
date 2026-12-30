@@ -5,106 +5,79 @@ import {
   Typography,
   Button,
   Paper,
-  useTheme,
   Divider,
+  Stack,
 } from "@mui/material";
 import WarningIcon from "@mui/icons-material/Warning";
 
 export default function ErrorPage() {
   const error = useRouteError() as { message?: string; statusText?: string };
-  const theme = useTheme();
 
   return (
-    <Container maxWidth="md">
+    <Container maxWidth="sm">
       <Box
         sx={{
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          alignItems: "center",
           minHeight: "100vh",
-          gap: 4,
+          py: 6,
+          gap: 3,
         }}
       >
         <Paper
           elevation={0}
           sx={{
-            padding: 6,
+            p: { xs: 4, sm: 6 },
             textAlign: "center",
-            border: `2px solid ${theme.palette.error.main}`,
-            backgroundColor: "transparent",
+            border: 1,
+            borderColor: "divider",
+            borderTop: 3,
+            borderTopColor: "error.main",
           }}
         >
-          <Box sx={{ marginBottom: 3 }}>
-            <WarningIcon
-              sx={{
-                fontSize: "4rem",
-                color: theme.palette.error.main,
-              }}
-            />
-          </Box>
+          <WarningIcon sx={{ fontSize: "3.5rem", color: "error.main", mb: 2 }} />
 
           <Typography
-            variant="h2"
-            sx={{
-              fontSize: { xs: "1.75rem", md: "2.5rem" },
-              marginBottom: 2,
-              color: theme.palette.text.primary,
-            }}
+            variant="h3"
+            component="h1"
+            sx={{ fontSize: { xs: "1.5rem", md: "2rem" }, mb: 2 }}
           >
             Something Went Wrong
           </Typography>
 
           <Divider
             sx={{
-              backgroundColor: theme.palette.error.main,
+              bgcolor: "error.main",
               height: 2,
               width: 60,
-              margin: "1.5rem auto",
-              opacity: 0.5,
+              mx: "auto",
+              my: 2.5,
+              opacity: 0.6,
             }}
           />
 
           <Typography
             variant="body1"
-            sx={{
-              fontSize: "1.1rem",
-              color: theme.palette.text.secondary,
-              marginBottom: 4,
-              minHeight: "3rem",
-              lineHeight: 1.6,
-            }}
+            color="text.secondary"
+            sx={{ mb: 4, lineHeight: 1.6 }}
           >
-            {error?.statusText || error?.message || (
-              <>
-                An unexpected error occurred. <br />
-                Please try again or return to the home page.
-              </>
-            )}
+            {error?.statusText ||
+              error?.message ||
+              "An unexpected error occurred. Please try again or return to the home page."}
           </Typography>
 
-          <Box
-            sx={{
-              display: "flex",
-              gap: 2,
-              justifyContent: "center",
-              flexWrap: "wrap",
-            }}
+          <Stack
+            direction={{ xs: "column", sm: "row" }}
+            spacing={2}
+            sx={{ justifyContent: "center" }}
           >
             <Button
               component={RouterLink}
               to="/"
               variant="contained"
-              sx={{
-                backgroundColor: theme.palette.error.main,
-                color: theme.palette.primary.main,
-                padding: "14px 48px",
-                fontSize: "1rem",
-                "&:hover": {
-                  backgroundColor: theme.palette.error.main,
-                  opacity: 0.9,
-                },
-              }}
+              color="error"
+              size="large"
             >
               Return Home
             </Button>
@@ -112,32 +85,18 @@ export default function ErrorPage() {
             <Button
               onClick={() => window.location.reload()}
               variant="outlined"
-              sx={{
-                borderColor: theme.palette.secondary.main,
-                color: theme.palette.secondary.main,
-                padding: "14px 48px",
-                fontSize: "1rem",
-                backgroundColor: "transparent",
-                "&:hover": {
-                  backgroundColor: theme.palette.secondary.main,
-                  color: theme.palette.primary.main,
-                  borderColor: theme.palette.secondary.main,
-                },
-              }}
+              color="secondary"
+              size="large"
             >
               Reload Page
             </Button>
-          </Box>
+          </Stack>
         </Paper>
 
         <Typography
           variant="caption"
-          sx={{
-            color: theme.palette.text.secondary,
-            marginTop: 2,
-            textAlign: "center",
-            maxWidth: 400,
-          }}
+          color="text.secondary"
+          sx={{ textAlign: "center" }}
         >
           If this problem persists, please contact support or try again later.
         </Typography>
