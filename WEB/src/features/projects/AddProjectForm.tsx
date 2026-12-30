@@ -125,9 +125,14 @@ export default function AddProjectForm() {
         component="form"
         noValidate
         onSubmit={handleSubmit(onSubmit)}
-        sx={{ p: 4, border: 1, borderColor: "divider" }}
+        sx={{ p: { xs: 3, sm: 4 }, border: 1, borderColor: "divider" }}
       >
-        <Stack spacing={3}>
+        <Stack
+          component="fieldset"
+          disabled={isPending}
+          spacing={3}
+          sx={{ border: 0, p: 0, m: 0, minWidth: 0 }}
+        >
           {feedback && (
             <Alert
               severity={feedback.severity}

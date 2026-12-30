@@ -8,6 +8,7 @@ import {
   CardContent,
   CardMedia,
   Chip,
+  Container,
   Grid,
   Pagination,
   Skeleton,
@@ -16,6 +17,8 @@ import {
 } from "@mui/material";
 import StarIcon from "@mui/icons-material/Star";
 import { useGetAllProjects } from "../../lib/hooks/useProjects";
+import { formatDate } from "../../lib/common";
+import SectionHeader from "../../app/shared/SectionHeader";
 
 const PAGE_SIZE = 12;
 
@@ -37,38 +40,29 @@ export default function AllProjects() {
   };
 
   return (
-    <Box sx={{ p: 4 }}>
-      <Stack
-        direction="row"
-        sx={{
-          justifyContent: "space-between",
-          alignItems: "center",
-          flexWrap: "wrap",
-          gap: 2,
-          mb: 4,
-        }}
-      >
-        <Typography variant="h2" component="h1">
-          Projects
-        </Typography>
+    <Container maxWidth="lg" sx={{ py: { xs: 4, md: 6 } }}>
+      <SectionHeader component="h1" variant="h2">
+        Projects
+      </SectionHeader>
 
-        <Stack direction="row" spacing={1}>
-          <Chip
-            label="All"
-            clickable
-            color={filter === "all" ? "secondary" : "default"}
-            variant={filter === "all" ? "filled" : "outlined"}
-            onClick={() => handleFilterChange("all")}
-          />
-          <Chip
-            icon={<StarIcon fontSize="small" />}
-            label="Featured"
-            clickable
-            color={filter === "featured" ? "secondary" : "default"}
-            variant={filter === "featured" ? "filled" : "outlined"}
-            onClick={() => handleFilterChange("featured")}
-          />
-        </Stack>
+      <Stack direction="row" spacing={1} sx={{ mb: 4, flexWrap: "wrap" }}>
+        <Chip
+          label="All"
+          clickable
+          color={filter === "all" ? "secondary" : "default"}
+          variant={filter === "all" ? "filled" : "outlined"}
+          aria-pressed={filter === "all"}
+          onClick={() => handleFilterChange("all")}
+        />
+        <Chip
+          icon={<StarIcon fontSize="small" />}
+          label="Featured"
+          clickable
+          color={filter === "featured" ? "secondary" : "default"}
+          variant={filter === "featured" ? "filled" : "outlined"}
+          aria-pressed={filter === "featured"}
+          onClick={() => handleFilterChange("featured")}
+        />
       </Stack>
 
       {isPending && (
@@ -86,11 +80,13 @@ export default function AllProjects() {
       )}
 
       {!isPending && isError && (
-        <Alert severity="error">{error.message}</Alert>
+        <Alert severity="error" variant="outlined">
+          {error.message}
+        </Alert>
       )}
 
       {!isPending && !isError && !data?.items.length && (
-        <Alert severity="info">
+        <Alert severity="info" variant="outlined">
           {filter === "featured"
             ? "No featured projects found."
             : "No projects found."}
@@ -100,113 +96,119 @@ export default function AllProjects() {
       {!isPending && !isError && !!data?.items.length && (
         <>
           <Grid container spacing={3}>
-            {data.items.map((project) => (
-              <Grid key={project.id} size={{ xs: 12, sm: 6, lg: 4 }}>
-                <Card
-                  sx={{
-                    height: "100%",
-                    transition: "border-color 200ms ease, transform 200ms ease",
-                    "&:hover": {
-                      borderColor: "secondary.main",
-                      transform: "translateY(-2px)",
-                    },
-                  }}
-                >
-                  <CardActionArea
-                    component={Link}
-                    to={`/project/${encodeURIComponent(project.slug)}`}
+            {data.items.map((project) => {
+              const date = formatDate(project.createdAt);
+              return (
+                <Grid key={project.id} size={{ xs: 12, sm: 6, lg: 4 }}>
+                  <Card
                     sx={{
                       height: "100%",
-                      display: "flex",
-                      flexDirection: "column",
-                      alignItems: "stretch",
-                      justifyContent: "flex-start",
-                      "&.Mui-focusVisible": {
-                        outline: "2px solid",
-                        outlineColor: "secondary.main",
-                        outlineOffset: -2,
+                      transition:
+                        "border-color 200ms ease, transform 200ms ease",
+                      "&:hover": {
+                        borderColor: "secondary.main",
+                        transform: "translateY(-2px)",
                       },
                     }}
                   >
-                    {project.imageUrl && (
-                      <CardMedia
-                        component="img"
-                        image={project.imageUrl}
-                        alt={project.title}
-                        loading="lazy"
-                        sx={{ aspectRatio: "16 / 9", filter: "grayscale(0.4)" }}
-                      />
-                    )}
-                    <CardContent sx={{ flexGrow: 1 }}>
-                      <Stack
-                        direction="row"
-                        sx={{
-                          justifyContent: "space-between",
-                          alignItems: "center",
-                          gap: 1,
-                        }}
-                      >
-                        <Typography
-                          variant="caption"
-                          color="text.secondary"
-                          sx={{
-                            textTransform: "uppercase",
-                            letterSpacing: "0.08em",
-                          }}
-                        >
-                          {new Date(project.createdAt).toLocaleDateString()}
-                        </Typography>
-                        {project.isFeatured && (
-                          <Chip
-                            icon={<StarIcon fontSize="small" />}
-                            label="Featured"
-                            size="small"
-                            color="secondary"
-                            variant="outlined"
-                          />
-                        )}
-                      </Stack>
-
-                      <Typography
-                        variant="h6"
-                        component="h3"
-                        sx={{ mt: 0.5, fontWeight: 600 }}
-                      >
-                        {project.title}
-                      </Typography>
-
-                      <Typography
-                        variant="body2"
-                        color="text.secondary"
-                        sx={{ mt: 1 }}
-                      >
-                        {project.summary}
-                      </Typography>
-
-                      {!!project.technologies?.length && (
+                    <CardActionArea
+                      component={Link}
+                      to={`/project/${encodeURIComponent(project.slug)}`}
+                      sx={{
+                        height: "100%",
+                        display: "flex",
+                        flexDirection: "column",
+                        alignItems: "stretch",
+                        justifyContent: "flex-start",
+                        "&.Mui-focusVisible": {
+                          outline: "2px solid",
+                          outlineColor: "secondary.main",
+                          outlineOffset: -2,
+                        },
+                      }}
+                    >
+                      {project.imageUrl && (
+                        <CardMedia
+                          component="img"
+                          image={project.imageUrl}
+                          alt={project.title}
+                          loading="lazy"
+                          sx={{ aspectRatio: "16 / 9", filter: "grayscale(0.4)" }}
+                        />
+                      )}
+                      <CardContent sx={{ flexGrow: 1 }}>
                         <Stack
                           direction="row"
-                          sx={{ flexWrap: "wrap", gap: 0.5, mt: 1.5 }}
+                          sx={{
+                            justifyContent: "space-between",
+                            alignItems: "center",
+                            gap: 1,
+                          }}
                         >
-                          {project.technologies.map((tech) => (
-                            <Chip
-                              key={tech}
-                              label={tech}
-                              size="small"
-                              variant="outlined"
+                          {date && (
+                            <Typography
+                              variant="caption"
+                              color="text.secondary"
                               sx={{
-                                color: "text.secondary",
-                                borderColor: "divider",
+                                textTransform: "uppercase",
+                                letterSpacing: "0.08em",
                               }}
+                            >
+                              {date}
+                            </Typography>
+                          )}
+                          {project.isFeatured && (
+                            <Chip
+                              icon={<StarIcon fontSize="small" />}
+                              label="Featured"
+                              size="small"
+                              color="secondary"
+                              variant="outlined"
                             />
-                          ))}
+                          )}
                         </Stack>
-                      )}
-                    </CardContent>
-                  </CardActionArea>
-                </Card>
-              </Grid>
-            ))}
+
+                        <Typography
+                          variant="h6"
+                          component="h3"
+                          sx={{ mt: 0.5, fontWeight: 600 }}
+                        >
+                          {project.title}
+                        </Typography>
+
+                        <Typography
+                          variant="body2"
+                          color="text.secondary"
+                          sx={{ mt: 1 }}
+                        >
+                          {project.summary}
+                        </Typography>
+
+                        {!!project.technologies?.length && (
+                          <Stack
+                            direction="row"
+                            sx={{ flexWrap: "wrap", gap: 0.5, mt: 1.5 }}
+                          >
+                            {project.technologies.map((tech) => (
+                              <Chip
+                                key={tech}
+                                label={tech}
+                                size="small"
+                                variant="outlined"
+                                sx={{
+                                  color: "text.secondary",
+                                  borderColor: "divider",
+                                }}
+                              />
+                            ))}
+                          </Stack>
+                        )}
+                      </CardContent>
+                    </CardActionArea>
+                  </Card>
+                </Grid>
+              );
+            })}
           </Grid>
 
           {data.totalPages > 1 && (
@@ -217,12 +219,11 @@ export default function AllProjects() {
                 onChange={(_, p) => setPage(p)}
                 color="secondary"
                 shape="rounded"
-                sx={{ "& .MuiPaginationItem-root": { borderRadius: 0 } }}
               />
             </Box>
           )}
         </>
       )}
-    </Box>
+    </Container>
   );
 }
