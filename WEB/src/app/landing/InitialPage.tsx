@@ -1,7 +1,46 @@
-import { Box, Button, Container, Stack, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  Container,
+  IconButton,
+  Stack,
+  Tooltip,
+  Typography,
+} from "@mui/material";
+import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
+import GitHubIcon from "@mui/icons-material/GitHub";
+import InstagramIcon from "@mui/icons-material/Instagram";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import { Link } from "react-router";
 
 const LOGO_SRC = "/public/logo_no_bg.png";
+
+const SOCIAL_LINKS = [
+  {
+    label: "GitHub",
+    href: "https://github.com/ahmadabdullah-dev",
+    icon: <GitHubIcon />,
+    external: true,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/ahmadabdullah-dev/",
+    icon: <LinkedInIcon />,
+    external: true,
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/2aabdullah7?evlk=NnMwY3F2YWZ2eDhm&utm_source=qr",
+    icon: <InstagramIcon />,
+    external: true,
+  },
+  {
+    label: "Email",
+    href: "mailto:ahmadabdullah.formal@gmail.com",
+    icon: <EmailOutlinedIcon />,
+    external: false,
+  },
+];
 
 export default function InitialPage() {
   return (
@@ -68,6 +107,47 @@ export default function InitialPage() {
           >
             Contact me
           </Button>
+
+          <Stack
+            direction="row"
+            spacing={1}
+            sx={{
+              flexWrap: "wrap",
+              justifyContent: { xs: "center", md: "flex-start" },
+            }}
+          >
+            {SOCIAL_LINKS.map((item) => (
+              <Tooltip key={item.label} title={item.label}>
+                <IconButton
+                  component="a"
+                  href={item.href}
+                  aria-label={item.label}
+                  {...(item.external
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                  sx={{
+                    color: "text.secondary",
+                    border: 1,
+                    borderColor: "divider",
+                    borderRadius: 0,
+                    transition: "color 150ms ease, border-color 150ms ease",
+                    "&:hover": {
+                      color: "secondary.main",
+                      borderColor: "secondary.main",
+                      bgcolor: "transparent",
+                    },
+                    "&:focus-visible": {
+                      outline: "2px solid",
+                      outlineColor: "secondary.main",
+                      outlineOffset: 2,
+                    },
+                  }}
+                >
+                  {item.icon}
+                </IconButton>
+              </Tooltip>
+            ))}
+          </Stack>
         </Stack>
 
         <Box
