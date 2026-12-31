@@ -89,7 +89,7 @@ export default function AllBlogs() {
                         justifyContent: "flex-start",
                         "&.Mui-focusVisible": {
                           outline: "2px solid",
-                          outlineColor: "secondary.main",
+                          outlineColor: "primary.main",
                           outlineOffset: -2,
                         },
                       }}

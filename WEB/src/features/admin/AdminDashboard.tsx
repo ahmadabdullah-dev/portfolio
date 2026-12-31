@@ -80,8 +80,8 @@ export default function AdminDashboard() {
           onChange={(_, value: AdminTab) => setTab(value)}
           variant="scrollable"
           scrollButtons="auto"
-          textColor="secondary"
-          indicatorColor="secondary"
+          textColor="primary"
+          indicatorColor="primary"
           aria-label="Admin dashboard sections"
           sx={{
             "& .MuiTab-root": {

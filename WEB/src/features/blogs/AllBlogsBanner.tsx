@@ -86,7 +86,7 @@ export default function AllBlogsBanner() {
                         justifyContent: "flex-start",
                         "&.Mui-focusVisible": {
                           outline: "2px solid",
-                          outlineColor: "secondary.main",
+                          outlineColor: "primary.main",
                           outlineOffset: -2,
                         },
                       }}

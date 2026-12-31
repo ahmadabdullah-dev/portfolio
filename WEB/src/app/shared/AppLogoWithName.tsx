@@ -1,6 +1,5 @@
 import { Box, Typography } from "@mui/material";
 import { Link as RouterLink } from "react-router";
-import theme from "../../lib/theme";
 
 export default function AppLogoWithName() {
   return (
@@ -24,7 +23,7 @@ export default function AppLogoWithName() {
       />
       <Typography
         sx={{
-          color: theme.palette.text.primary,
+          color: "text.primary",
           fontWeight: 700,
           fontSize: 15,
           letterSpacing: "0.14em",

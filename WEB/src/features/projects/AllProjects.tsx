@@ -49,7 +49,7 @@ export default function AllProjects() {
         <Chip
           label="All"
           clickable
-          color={filter === "all" ? "secondary" : "default"}
+          color={filter === "all" ? "primary" : "default"}
           variant={filter === "all" ? "filled" : "outlined"}
           aria-pressed={filter === "all"}
           onClick={() => handleFilterChange("all")}
@@ -58,7 +58,7 @@ export default function AllProjects() {
           icon={<StarIcon fontSize="small" />}
           label="Featured"
           clickable
-          color={filter === "featured" ? "secondary" : "default"}
+          color={filter === "featured" ? "primary" : "default"}
           variant={filter === "featured" ? "filled" : "outlined"}
           aria-pressed={filter === "featured"}
           onClick={() => handleFilterChange("featured")}
@@ -122,7 +122,7 @@ export default function AllProjects() {
                         justifyContent: "flex-start",
                         "&.Mui-focusVisible": {
                           outline: "2px solid",
-                          outlineColor: "secondary.main",
+                          outlineColor: "primary.main",
                           outlineOffset: -2,
                         },
                       }}
@@ -162,7 +162,7 @@ export default function AllProjects() {
                               icon={<StarIcon fontSize="small" />}
                               label="Featured"
                               size="small"
-                              color="secondary"
+                              color="primary"
                               variant="outlined"
                             />
                           )}

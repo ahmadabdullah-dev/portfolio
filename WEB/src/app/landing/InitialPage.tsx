@@ -132,13 +132,13 @@ export default function InitialPage() {
                     borderRadius: 0,
                     transition: "color 150ms ease, border-color 150ms ease",
                     "&:hover": {
-                      color: "secondary.main",
-                      borderColor: "secondary.main",
+                      color: "primary.main",
+                      borderColor: "primary.main",
                       bgcolor: "transparent",
                     },
                     "&:focus-visible": {
                       outline: "2px solid",
-                      outlineColor: "secondary.main",
+                      outlineColor: "primary.main",
                       outlineOffset: 2,
                     },
                   }}

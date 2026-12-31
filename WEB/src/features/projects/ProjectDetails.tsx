@@ -18,9 +18,6 @@ import { formatDate } from "../../lib/common";
 import { useCurrentUser } from "../../lib/hooks/useUser";
 import DeleteProject from "./DeleteProject";
 
-const fade =
-  "linear-gradient(to top, rgba(8,8,8,0.95) 0%, rgba(8,8,8,0.6) 55%, rgba(8,8,8,0.25) 100%)";
-
 export default function ProjectDetails() {
   const { slug = "" } = useParams<{ slug: string }>();
   const navigate = useNavigate();
@@ -57,26 +54,30 @@ export default function ProjectDetails() {
   const updatedDate = formatDate(project.updatedAt);
 
   const headerSx = project.imageUrl
-    ? ({
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "flex-end",
-        minHeight: { xs: 220, sm: 280, md: 340 },
-        p: { xs: "20px", md: "40px" },
-        border: 1,
-        borderColor: "divider",
-        borderBottom: 3,
-        borderBottomColor: "secondary.main",
-        bgcolor: "background.paper",
-        backgroundImage: `${fade}, url("${project.imageUrl}")`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      } as const)
-    : ({
+    ? ((theme: import("@mui/material/styles").Theme) => {
+        const paper = (theme.vars ?? theme).palette.background.paper;
+        const fade = `linear-gradient(to top, color-mix(in srgb, ${paper} 95%, transparent) 0%, color-mix(in srgb, ${paper} 65%, transparent) 55%, color-mix(in srgb, ${paper} 25%, transparent) 100%)`;
+        return {
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "flex-end",
+          minHeight: { xs: 220, sm: 280, md: 340 },
+          p: { xs: "20px", md: "40px" },
+          border: 1,
+          borderColor: "divider",
+          borderBottom: 3,
+          borderBottomColor: "secondary.main",
+          bgcolor: "background.paper",
+          backgroundImage: `${fade}, url("${project.imageUrl}")`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        };
+      })
+    : {
         pl: { xs: "16px", md: "24px" },
         borderLeft: 3,
         borderColor: "secondary.main",
-      } as const);
+      };
 
   return (
     <Container
@@ -93,10 +94,10 @@ export default function ProjectDetails() {
           px: 0,
           py: "8px",
           color: "text.secondary",
-          "&:hover": { color: "secondary.main", bgcolor: "transparent" },
+          "&:hover": { color: "primary.main", bgcolor: "transparent" },
           "&:focus-visible": {
             outline: "2px solid",
-            outlineColor: "secondary.main",
+            outlineColor: "primary.main",
             outlineOffset: 2,
           },
         }}
@@ -127,7 +128,13 @@ export default function ProjectDetails() {
         </Box>
       )}
 
-      <Box component="header" sx={{ mb: "32px", ...headerSx }}>
+      <Box
+        component="header"
+        sx={(theme) => ({
+          mb: "32px",
+          ...(typeof headerSx === "function" ? headerSx(theme) : headerSx),
+        })}
+      >
         {project.isFeatured && (
           <Box sx={{ mb: 1.5 }}>
             <Chip

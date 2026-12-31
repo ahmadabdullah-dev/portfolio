@@ -3,6 +3,7 @@ import { NavLink } from "react-router";
 import TemporaryDrawer from "./TemporaryDrawer";
 import { useEffect, useState } from "react";
 import AppLogoWithName from "./AppLogoWithName";
+import ThemeToggle from "./ThemeToggle";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -69,9 +70,9 @@ export default function Header() {
                 position: "relative",
                 pb: 0.5,
                 transition: "color 150ms ease",
-                "&:hover": { color: "secondary.main" },
+                "&:hover": { color: "primary.main" },
                 "&:hover::after, &.active::after": { width: "100%" },
-                "&.active": { color: "secondary.main" },
+                "&.active": { color: "primary.main" },
                 "&::after": {
                   content: '""',
                   position: "absolute",
@@ -79,7 +80,7 @@ export default function Header() {
                   bottom: 0,
                   width: 0,
                   height: "1px",
-                  backgroundColor: "secondary.main",
+                  backgroundColor: "primary.main",
                   transition: "width 150ms ease",
                 },
               }}
@@ -89,8 +90,11 @@ export default function Header() {
           ))}
         </Stack>
 
-        <Box sx={{ display: { xs: "flex", md: "none" }, alignItems: "center" }}>
-          <TemporaryDrawer items={NAV_LINKS} />
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+          <ThemeToggle />
+          <Box sx={{ display: { xs: "flex", md: "none" }, alignItems: "center" }}>
+            <TemporaryDrawer items={NAV_LINKS} />
+          </Box>
         </Box>
       </Toolbar>
     </AppBar>

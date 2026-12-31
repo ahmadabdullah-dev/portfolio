@@ -128,7 +128,7 @@ export default function TemporaryDrawer({ items }: DrawerProps) {
                         "border-color 150ms ease, padding-left 150ms ease, background-color 150ms ease",
                       ...((activeIndex === i || isCurrent) && {
                         borderLeft: 2,
-                        borderLeftColor: "secondary.main",
+                        borderLeftColor: "primary.main",
                         pl: 3.75,
                         backgroundColor: "action.hover",
                       }),
@@ -139,7 +139,7 @@ export default function TemporaryDrawer({ items }: DrawerProps) {
                       slotProps={{
                         primary: {
                           sx: {
-                            color: isCurrent ? "secondary.main" : "text.primary",
+                            color: isCurrent ? "primary.main" : "text.primary",
                             fontWeight: 600,
                             fontSize: 15,
                             letterSpacing: "0.12em",

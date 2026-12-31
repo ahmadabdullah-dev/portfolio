@@ -1,5 +1,4 @@
 import { Alert, Box, Chip, Paper, Skeleton, Typography } from "@mui/material";
-import { alpha } from "@mui/material/styles";
 import { useGetSkills } from "../../lib/hooks/useSkill";
 import type { SkillDto } from "../../lib/types/skill";
 import SectionHeader from "../../app/shared/SectionHeader";
@@ -52,7 +51,7 @@ export default function AllSkills() {
             <Paper
               key={category}
               variant="outlined"
-              sx={(theme) => ({
+              sx={{
                 position: "relative",
                 p: 3,
                 borderColor: "divider",
@@ -68,11 +67,11 @@ export default function AllSkills() {
                   transition: "height .25s",
                 },
                 "&:hover": {
-                  borderColor: alpha(theme.palette.secondary.main, 0.5),
-                  bgcolor: alpha(theme.palette.primary.main, 0.03),
+                  borderColor: "secondary.main",
+                  bgcolor: "action.hover",
                   "&::before": { height: "100%" },
                 },
-              })}
+              }}
             >
               <Typography
                 variant="subtitle2"
@@ -93,16 +92,16 @@ export default function AllSkills() {
                     label={skill.name}
                     size="small"
                     variant="outlined"
-                    sx={(theme) => ({
+                    sx={{
                       fontWeight: 500,
                       borderColor: "divider",
                       transition: "all .2s",
                       "&:hover": {
-                        color: "secondary.main",
-                        borderColor: "secondary.main",
-                        bgcolor: alpha(theme.palette.secondary.main, 0.08),
+                        color: "primary.main",
+                        borderColor: "primary.main",
+                        bgcolor: "action.hover",
                       },
-                    })}
+                    }}
                   />
                 ))}
               </Box>

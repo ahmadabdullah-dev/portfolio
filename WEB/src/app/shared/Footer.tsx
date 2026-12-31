@@ -29,7 +29,7 @@ export default function Footer() {
         sx={{
           color: "text.secondary",
           borderRadius: 0,
-          "&:hover": { color: "secondary.main" },
+          "&:hover": { color: "primary.main" },
         }}
       >
         <AdminPanelSettingsOutlinedIcon fontSize="small" />

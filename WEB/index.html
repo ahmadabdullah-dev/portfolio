@@ -4,6 +4,36 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ahmad Abdullah</title>
+    <style>
+      html[data-mui-color-scheme="light"] {
+        background-color: #F0EAD2;
+        color: #3E322B;
+        color-scheme: light;
+      }
+      html[data-mui-color-scheme="dark"] {
+        background-color: #1E1915;
+        color: #F0EAD2;
+        color-scheme: dark;
+      }
+    </style>
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem("mui-mode") || "system";
+          var resolved =
+            mode === "dark" ||
+            (mode === "system" &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches)
+              ? "dark"
+              : "light";
+          document.documentElement.setAttribute(
+            "data-mui-color-scheme",
+            resolved,
+          );
+          document.documentElement.style.colorScheme = resolved;
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

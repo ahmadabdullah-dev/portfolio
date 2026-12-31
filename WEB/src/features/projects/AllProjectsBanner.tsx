@@ -87,7 +87,7 @@ export default function AllProjectsBanner() {
                         justifyContent: "flex-start",
                         "&.Mui-focusVisible": {
                           outline: "2px solid",
-                          outlineColor: "secondary.main",
+                          outlineColor: "primary.main",
                           outlineOffset: -2,
                         },
                       }}
@@ -127,7 +127,7 @@ export default function AllProjectsBanner() {
                               icon={<StarIcon fontSize="small" />}
                               label="Featured"
                               size="small"
-                              color="secondary"
+                              color="primary"
                               variant="outlined"
                             />
                           )}
