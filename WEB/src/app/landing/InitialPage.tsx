@@ -92,7 +92,14 @@ export default function InitialPage() {
               fontSize: { xs: "1rem", sm: "1.25rem" },
             }}
           >
-            I build software for smart agriculture.
+      
+            Hi, I'm a Software Engineering graduate and full-stack developer. I
+            am taking an idea and building it into something people can actually
+            use, mostly with .NET and React. I've worked on a range of projects,
+            especially in agriculture, services and marketing. <br />
+            <br /> Have a look around at my projects, blog posts and skills. If
+            you'd like to chat, you can reach me through the contact page or my
+            social links.
           </Typography>
 
           <Button
