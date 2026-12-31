@@ -13,6 +13,7 @@ import BlogDetails from "../../features/blogs/BlogDetails";
 import AllProjects from "../../features/projects/AllProjects";
 import ProjectDetails from "../../features/projects/ProjectDetails";
 import UpdateProject from "../../features/projects/UpdateProject";
+import UpdateBlog from "../../features/blogs/UpdateBlog";
 
 
 export const routes = createBrowserRouter([
@@ -36,6 +37,7 @@ export const routes = createBrowserRouter([
             children: [
               { path: "admin", element: <AdminDashboard /> },
               { path: "project/update/:slug", element: <UpdateProject /> },
+              { path: "blog/update/:slug", element: <UpdateBlog /> },
             ],
           },
         ],

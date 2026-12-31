@@ -54,9 +54,9 @@ export const useUpdateBlog = () => {
       });
       return response.data;
     },
-    onSuccess: (_data, dto) => {
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["blogs"] });
-      queryClient.invalidateQueries({ queryKey: ["blog", dto.slug] });
+      queryClient.invalidateQueries({ queryKey: ["blog"] });
     },
   });
 };

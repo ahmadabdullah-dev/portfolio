@@ -30,7 +30,7 @@ type FormValues = {
 export default function UpdateBlog() {
   const { slug = "" } = useParams<{ slug: string }>();
   const navigate = useNavigate();
-  const { data: blog, isLoading } = useGetBlogBySlug(slug);
+  const { data: blog, isLoading, isError, error } = useGetBlogBySlug(slug);
   const update = useUpdateBlog();
 
   const { control, handleSubmit } = useForm<FormValues>({
@@ -84,11 +84,13 @@ export default function UpdateBlog() {
     );
   }
 
-  if (!blog) {
+  if (isError || !blog) {
     return (
       <Container maxWidth="sm" sx={{ py: 8 }}>
-        <Alert severity="info" variant="outlined">
-          This blog doesn't exist or was removed.
+        <Alert severity={isError ? "error" : "info"} variant="outlined">
+          {isError
+            ? error?.message || "Couldn't load this blog. Refresh the page or try again later."
+            : "This blog doesn't exist or was removed."}
         </Alert>
       </Container>
     );
