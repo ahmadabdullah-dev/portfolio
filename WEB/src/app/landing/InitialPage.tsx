@@ -13,7 +13,7 @@ import InstagramIcon from "@mui/icons-material/Instagram";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import { Link } from "react-router";
 
-const LOGO_SRC = "/public/logo_no_bg.png";
+const LOGO_SRC = "/public/logo_no_bg_red.png";
 
 const SOCIAL_LINKS = [
   {

@@ -17,7 +17,7 @@ export default function AppLogoWithName() {
     >
       <Box
         component="img"
-        src="/public/logo_no_bg.png"
+        src="/public/logo_no_bg_red.png"
         alt="Logo"
         sx={{ width: 30, height: 30, objectFit: "contain" }}
       />
