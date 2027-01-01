@@ -19,6 +19,8 @@ app.UseRateLimiter();
 
 app.UseCors("AllowWeb");
 
+app.UseMiddleware<OptionalCookieCleanupMiddleware>();
+
 app.UseHttpsRedirection();
 
 app.UseAuthentication();

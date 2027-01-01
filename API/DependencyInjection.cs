@@ -93,6 +93,7 @@ public static class DependencyInjection
         services.AddScoped<IProjectsService, ProjectsService>();
         services.AddScoped<IProjectsRepository, ProjectsRepository>();
         services.AddScoped<IUserService, UserService>();
+        services.AddScoped<ICookieConsentService, CookieConsentService>();
 
         services.AddHttpContextAccessor();
         services.AddDataProtection();
